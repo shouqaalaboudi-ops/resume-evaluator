@@ -1,126 +1,175 @@
-@media (max-width: 768px) {
-  main {
-    grid-template-columns: 1fr; 
-    margin: 20px auto;
-  }
-}
-
+/* 1. المتغيرات بالألوان الجديدة (بينك وموف غامق) */
 :root {
-  --primary: #ffffff;         /* اللون البنفسجي الأساسي للأزرار */
-  --primary-hover: #c118d4;   /* لون الأزرار عند تمرير الفأرة */
-  --bg-page: #9e308e;         /* خلفية الصفحة الرمادية المريحة */
-  --bg-card: #e7a9e3;         /* خلفية بيضاء للفورم والنتائج */
-  --text-dark: #1a1a2e;       /* لون النصوص الأساسية */
-  --text-muted: #64748b;      /* لون النصوص الفرعية والرمادية */
-  --border-color: #cbd5e100;    /* لون الحدود للإنبوتس */
+  --primary: #d946ef;         /* لون بينك فاقع وحيوي للزر والتركيز */
+  --primary-hover: #c026d3;   /* لون بينك أغمق عند تمرير الفأرة */
+  --bg-page: #fdf4ff;         /* خلفية الصفحة - درجة ناعمة جداً من الموف الفاتح */
+  --bg-card: #ffffff;         /* خلفية بيضاء ناصعة للبطاقات */
+  --text-dark: #2e1065;       /* لون نصوص موف غامق جداً وواضح */
+  --text-muted: #701a75;      /* لون موف متوسط للنصوص الفرعية */
+  --border-color: #f5d0fe;    /* حدود ناعمة بلون الموف الفاتح */
+  --focus-ring: rgba(217, 70, 239, 0.15);
 }
 
-
+/* 2. تصفير المسافات وضبط الأحجام */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-dark);
   line-height: 1.6;
 }
 
-
-
-
+/* 3. تصميم هيدر احترافي بالموف الغامق */
 header {
-  background-color: #ff298d;
-  color: rgb(197, 12, 12);
-  padding: 1rem 2rem;
+  background-color: #2e1065; /* موف غامق ملكي */
+  color: white;
+  padding: 1.25rem 2rem;
   display: flex;
-  justify-content: space-between; 
-  align-items: center;           
-  box-shadow: 0 2px 4px rgba(248, 34, 34, 0.1);
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(46, 16, 101, 0.1);
 }
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #fdf4ff;
+}
+
 header nav a {
-  color: rgb(108, 39, 39);
-  text-decoration: none; 
-  margin-left: 20px;
+  color: #f5d0fe; /* لون الروابط بينك فاتح */
+  text-decoration: none;
+  margin-left: 24px;
   font-weight: 500;
-  transition: color 0.2s;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
 }
 
 header nav a:hover {
-  color: #93c5fd; 
+  color: white;
 }
 
+/* 4. تقسيم الشاشة بنظام Grid وتوسيط المحتوى */
 main {
   max-width: 1200px;
   margin: 40px auto;
-  padding: 0 20px;
+  padding: 0 24px;
   display: grid;
-  grid-template-columns: 1fr 1fr; 
-  gap: 30px; 
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
 }
 
-
+/* 5. تصميم البطاقات (الفورم وصندوق النتائج) */
 #evaluator-form, #results-container {
   background-color: var(--bg-card);
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(112, 26, 117, 0.05);
 }
-/* ترتيب العناصر داخل الفورم تحت بعضها بمسافات منسقة */
+
+/* ترتيب عناصر الفورم بمسافات متناسقة */
 #evaluator-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 label {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-dark);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: -16px;
 }
 
+/* تنسيق مربعات النص والملفات */
 textarea, input[type="file"] {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 8px;
   font-family: inherit;
   font-size: 0.95rem;
-  transition: border-color 0.2s ease;
+  background-color: #fdf4ff; /* خلفية المربعات متناسقة مع الصفحة */
+  color: var(--text-dark);
+  transition: all 0.2s ease;
 }
 
 textarea {
-  height: 120px;
-  resize: vertical; 
+  height: 140px;
+  resize: vertical;
 }
 
-
-textarea:focus {
+/* حركة ناعمة وإضاءة بينك عند الضغط على المربعات */
+textarea:focus, input[type="file"]:focus {
   border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px var(--focus-ring);
   outline: none;
 }
 
-
+/* تنسيق زر الإرسال العصري باللون البينك */
 button[type="submit"] {
   background-color: var(--primary);
-  color: rgb(255, 35, 35);
+  color: white;
   border: none;
-  padding: 14px;
+  padding: 16px;
   font-size: 1rem;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(217, 70, 239, 0.2);
 }
 
 button[type="submit"]:hover {
   background-color: var(--primary-hover);
+  transform: translateY(-1px); /* يرتفع الزر قليلاً لأعلى */
+  box-shadow: 0 6px 20px rgba(217, 70, 239, 0.3);
 }
 
 button[type="submit"]:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
 }
 
+/* تنسيق أنيق لمنطقة النتائج */
+#results-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #faf5ff;
+  border: 2px dashed var(--border-color);
+}
 
 #results-container p {
   color: var(--text-muted);
-  font-style: italic;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* 6. التجاوب الكامل مع الجوال */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    margin: 20px auto;
+    gap: 24px;
+  }
+  
+  header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  header nav a {
+    margin: 0 12px;
+  }
 }
