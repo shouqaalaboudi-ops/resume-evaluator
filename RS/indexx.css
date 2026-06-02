@@ -1,0 +1,126 @@
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr; 
+    margin: 20px auto;
+  }
+}
+
+:root {
+  --primary: #ffffff;         /* اللون البنفسجي الأساسي للأزرار */
+  --primary-hover: #c118d4;   /* لون الأزرار عند تمرير الفأرة */
+  --bg-page: #9e308e;         /* خلفية الصفحة الرمادية المريحة */
+  --bg-card: #e7a9e3;         /* خلفية بيضاء للفورم والنتائج */
+  --text-dark: #1a1a2e;       /* لون النصوص الأساسية */
+  --text-muted: #64748b;      /* لون النصوص الفرعية والرمادية */
+  --border-color: #cbd5e100;    /* لون الحدود للإنبوتس */
+}
+
+
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+
+
+
+header {
+  background-color: #ff298d;
+  color: rgb(197, 12, 12);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;           
+  box-shadow: 0 2px 4px rgba(248, 34, 34, 0.1);
+}
+header nav a {
+  color: rgb(108, 39, 39);
+  text-decoration: none; 
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+header nav a:hover {
+  color: #93c5fd; 
+}
+
+main {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 30px; 
+}
+
+
+#evaluator-form, #results-container {
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+/* ترتيب العناصر داخل الفورم تحت بعضها بمسافات منسقة */
+#evaluator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+label {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+textarea, input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical; 
+}
+
+
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+
+button[type="submit"] {
+  background-color: var(--primary);
+  color: rgb(255, 35, 35);
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+
+#results-container p {
+  color: var(--text-muted);
+  font-style: italic;
+}

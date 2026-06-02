@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Evaluator</title>
+    <link rel="stylesheet" href="indexx.css" />
+  </head>
+  <body>
+
+    <h1>Resume Evaluator</h1>
+    <p>Welcome to the Resume Evaluator!</p>
+<nav>
+    <a href="#">Login</a>
+    <a href="#">Register</a>
+  </nav>
+  
+
+<main>
+      <form id="evaluator-form">
+        <label for="job-desc">Job Description</label>
+        <textarea id="job-desc" placeholder="Paste the job description here..."></textarea>
+
+        <label for="custom-prompt">Custom Prompt</label>
+        <textarea id="custom-prompt" placeholder="Ask AI to focus on specific skills..."></textarea>
+
+        <label for="resume-file">Upload PDF Resume</label>
+        <input type="file" id="resume-file" accept=".pdf" />
+
+        <button type="submit">Evaluate Resume</button>
+      </form>
+
+      <div id="results-container">
+        <p>Results will appear here</p>
+      </div>
+    </main>
+<script src="script.js"></script>
+</body>
+</html>
